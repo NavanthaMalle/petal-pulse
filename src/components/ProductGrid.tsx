@@ -22,16 +22,16 @@ export function ProductGrid() {
     <section id="shop" className="py-24 px-6 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
         <div>
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-emerald-900 mb-4">
+          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-emerald-900 dark:text-blush mb-4">
             Curated Collections
           </h2>
-          <p className="text-emerald-900/60 max-w-lg">
+          <p className="text-emerald-900/60 dark:text-blush/60 max-w-lg">
             Filter by occasion to find the perfect expression of your sentiments.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 bg-white/50 backdrop-blur-md p-4 rounded-2xl border border-emerald-900/10 shadow-sm w-full md:w-auto">
-          <div className="flex items-center gap-2 text-emerald-900 mr-4">
+        <div className="flex flex-wrap items-center gap-4 bg-white/50 dark:bg-emerald-950/50 backdrop-blur-md p-4 rounded-2xl border border-emerald-900/10 dark:border-white/10 shadow-sm w-full md:w-auto">
+          <div className="flex items-center gap-2 text-emerald-900 dark:text-blush mr-4">
             <Filter className="w-5 h-5" />
             <span className="font-medium">Filter</span>
           </div>
@@ -41,8 +41,8 @@ export function ProductGrid() {
               onClick={() => setSelectedCategory(null)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 selectedCategory === null 
-                  ? 'bg-emerald-900 text-white' 
-                  : 'bg-emerald-900/5 text-emerald-900 hover:bg-emerald-900/10'
+                  ? 'bg-emerald-900 dark:bg-gold dark:text-emerald-950 text-white' 
+                  : 'bg-emerald-900/5 dark:bg-white/5 text-emerald-900 dark:text-blush/80 hover:bg-emerald-900/10 dark:hover:bg-white/10'
               }`}
             >
               All
@@ -53,8 +53,8 @@ export function ProductGrid() {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                   selectedCategory === category 
-                    ? 'bg-emerald-900 text-white' 
-                    : 'bg-emerald-900/5 text-emerald-900 hover:bg-emerald-900/10'
+                    ? 'bg-emerald-900 dark:bg-gold dark:text-emerald-950 text-white' 
+                    : 'bg-emerald-900/5 dark:bg-white/5 text-emerald-900 dark:text-blush/80 hover:bg-emerald-900/10 dark:hover:bg-white/10'
                 }`}
               >
                 {category}
@@ -62,8 +62,8 @@ export function ProductGrid() {
             ))}
           </div>
 
-          <div className="flex items-center gap-4 ml-auto md:ml-4 pl-4 border-l border-emerald-900/20">
-            <label className="text-sm font-medium text-emerald-900 whitespace-nowrap">
+          <div className="flex items-center gap-4 ml-auto md:ml-4 pl-4 border-l border-emerald-900/20 dark:border-white/20">
+            <label className="text-sm font-medium text-emerald-900 dark:text-blush whitespace-nowrap">
               Max Price: ${maxPrice}
             </label>
             <input 
@@ -73,7 +73,7 @@ export function ProductGrid() {
               step="10"
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="accent-emerald-900 w-24 md:w-32"
+              className="accent-emerald-900 dark:accent-gold w-24 md:w-32"
             />
           </div>
         </div>
@@ -103,7 +103,7 @@ export function ProductGrid() {
               animate={{ opacity: 1 }}
               className="col-span-full py-20 text-center"
             >
-              <p className="text-emerald-900/50 text-xl font-medium">No arrangements found in this range.</p>
+              <p className="text-emerald-900/50 dark:text-blush/50 text-xl font-medium">No arrangements found in this range.</p>
             </motion.div>
           )}
         </AnimatePresence>

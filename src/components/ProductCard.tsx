@@ -58,7 +58,7 @@ export function ProductCard({ product }: ProductCardProps) {
       onMouseLeave={handleMouseLeave}
       whileHover={{ scale: 1.02, y: -10 }}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-      className="group relative bg-white/40 backdrop-blur-md rounded-3xl p-4 border border-white/50 shadow-sm hover:shadow-xl transition-shadow cursor-pointer"
+      className="group relative bg-white/40 dark:bg-emerald-950/40 backdrop-blur-md rounded-3xl p-4 border border-white/50 dark:border-white/10 shadow-sm hover:shadow-xl transition-all cursor-pointer"
     >
       <div 
         className="relative h-72 w-full rounded-2xl overflow-hidden mb-6"
@@ -75,13 +75,13 @@ export function ProductCard({ product }: ProductCardProps) {
       <div style={{ transform: "translateZ(20px)" }}>
         <div className="flex justify-between items-start mb-2">
           <div>
-            <h3 className="font-playfair text-xl font-bold text-emerald-900">{product.name}</h3>
-            <p className="text-emerald-900/60 text-sm">{product.category}</p>
+            <h3 className="font-playfair text-xl font-bold text-emerald-900 dark:text-blush">{product.name}</h3>
+            <p className="text-emerald-900/60 dark:text-blush/60 text-sm">{product.category}</p>
           </div>
-          <span className="font-bold text-lg text-emerald-900">${product.price}</span>
+          <span className="font-bold text-lg text-emerald-900 dark:text-gold">${product.price}</span>
         </div>
         
-        <p className="text-emerald-900/70 text-sm mb-6 line-clamp-2">
+        <p className="text-emerald-900/70 dark:text-blush/70 text-sm mb-6 line-clamp-2">
           {product.description}
         </p>
 
@@ -90,7 +90,7 @@ export function ProductCard({ product }: ProductCardProps) {
             e.stopPropagation();
             addItem(product, e);
           }}
-          className="w-full py-3 rounded-full border border-emerald-900/20 text-emerald-900 font-medium flex items-center justify-center gap-2 hover:bg-emerald-900 hover:text-white transition-colors group-hover:border-transparent"
+          className="w-full py-3 rounded-full border border-emerald-900/20 dark:border-white/20 text-emerald-900 dark:text-blush font-medium flex items-center justify-center gap-2 hover:bg-emerald-900 dark:hover:bg-gold dark:hover:text-emerald-950 hover:text-white transition-colors group-hover:border-transparent"
         >
           <Plus className="w-4 h-4" /> Add to Cart
         </button>

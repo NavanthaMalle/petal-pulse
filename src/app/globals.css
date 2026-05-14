@@ -7,6 +7,11 @@
   --foreground: #064E3B; /* Emerald Green */
 }
 
+.dark {
+  --background: #022c22; /* Deep Emerald 950 */
+  --foreground: #FDF2F2; /* Soft Blush */
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -15,6 +20,7 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-inter), sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 @layer utilities {
@@ -22,7 +28,7 @@ body {
     text-wrap: balance;
   }
   .glass {
-    @apply bg-white/40 backdrop-blur-md border border-white/20 shadow-sm;
+    @apply bg-white/40 dark:bg-emerald-950/40 backdrop-blur-md border border-white/20 dark:border-emerald-800/20 shadow-sm;
   }
   .glass-dark {
     @apply bg-emerald-900/40 backdrop-blur-md border border-emerald-900/20 shadow-sm text-white;

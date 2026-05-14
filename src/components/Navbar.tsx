@@ -3,6 +3,7 @@
 import { useCart } from '@/context/CartContext';
 import { ShoppingBag } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { ThemeToggle } from './ThemeToggle';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -23,19 +24,20 @@ export function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 px-6 py-4"
     >
       <div className="max-w-7xl mx-auto glass rounded-full px-6 py-3 flex justify-between items-center">
-        <Link href="/" className="font-playfair text-2xl font-bold text-emerald-900 tracking-wide">
+        <Link href="/" className="font-playfair text-2xl font-bold text-emerald-900 dark:text-blush tracking-wide">
           Petal & Pulse
         </Link>
         <div className="flex items-center gap-6">
+          <ThemeToggle />
           <Link 
             href="/#shop" 
-            className={`transition-all ${isActive('/#shop') ? 'text-emerald-900 font-medium' : 'text-emerald-900/80 hover:text-emerald-900'}`}
+            className={`transition-all ${isActive('/#shop') ? 'text-emerald-900 dark:text-gold font-medium' : 'text-emerald-900/80 dark:text-blush/80 hover:text-emerald-900 dark:hover:text-blush'}`}
           >
             Shop
           </Link>
           <Link 
             href="/about" 
-            className={`transition-all relative ${isActive('/about') ? 'text-emerald-900 font-medium' : 'text-emerald-900/80 hover:text-emerald-900'}`}
+            className={`transition-all relative ${isActive('/about') ? 'text-emerald-900 dark:text-gold font-medium' : 'text-emerald-900/80 dark:text-blush/80 hover:text-emerald-900 dark:hover:text-blush'}`}
           >
             Our Story
             {isActive('/about') && (
@@ -44,7 +46,7 @@ export function Navbar() {
           </Link>
           <Link 
             href="/contact" 
-            className={`transition-all relative ${isActive('/contact') ? 'text-emerald-900 font-medium' : 'text-emerald-900/80 hover:text-emerald-900'}`}
+            className={`transition-all relative ${isActive('/contact') ? 'text-emerald-900 dark:text-gold font-medium' : 'text-emerald-900/80 dark:text-blush/80 hover:text-emerald-900 dark:hover:text-blush'}`}
           >
             Contact
             {isActive('/contact') && (
@@ -53,7 +55,7 @@ export function Navbar() {
           </Link>
           <button 
             onClick={() => setIsCartOpen(true)}
-            className="relative p-2 text-emerald-900 hover:bg-emerald-900/10 rounded-full transition-colors ml-2"
+            className="relative p-2 text-emerald-900 dark:text-blush hover:bg-emerald-900/10 dark:hover:bg-blush/10 rounded-full transition-colors ml-2"
             id="nav-cart-icon"
           >
             <ShoppingBag className="w-6 h-6" />
