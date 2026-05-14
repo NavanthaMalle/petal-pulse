@@ -4,9 +4,16 @@ import { useCart } from '@/context/CartContext';
 import { ShoppingBag } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export function Navbar() {
   const { totalItems, setIsCartOpen } = useCart();
+  const pathname = usePathname();
+
+  const isActive = (path: string) => {
+    if (path === '/#shop') return pathname === '/'; // Rough check for shop
+    return pathname === path;
+  };
 
   return (
     <motion.nav 
@@ -20,15 +27,33 @@ export function Navbar() {
           Petal & Pulse
         </Link>
         <div className="flex items-center gap-6">
-          <Link href="#shop" className="text-emerald-900/80 hover:text-emerald-900 transition-colors">
+          <Link 
+            href="/#shop" 
+            className={`transition-all ${isActive('/#shop') ? 'text-emerald-900 font-medium' : 'text-emerald-900/80 hover:text-emerald-900'}`}
+          >
             Shop
           </Link>
-          <Link href="#about" className="text-emerald-900/80 hover:text-emerald-900 transition-colors">
+          <Link 
+            href="/about" 
+            className={`transition-all relative ${isActive('/about') ? 'text-emerald-900 font-medium' : 'text-emerald-900/80 hover:text-emerald-900'}`}
+          >
             Our Story
+            {isActive('/about') && (
+              <motion.div layoutId="nav-indicator" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gold rounded-full" />
+            )}
+          </Link>
+          <Link 
+            href="/contact" 
+            className={`transition-all relative ${isActive('/contact') ? 'text-emerald-900 font-medium' : 'text-emerald-900/80 hover:text-emerald-900'}`}
+          >
+            Contact
+            {isActive('/contact') && (
+              <motion.div layoutId="nav-indicator" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gold rounded-full" />
+            )}
           </Link>
           <button 
             onClick={() => setIsCartOpen(true)}
-            className="relative p-2 text-emerald-900 hover:bg-emerald-900/10 rounded-full transition-colors"
+            className="relative p-2 text-emerald-900 hover:bg-emerald-900/10 rounded-full transition-colors ml-2"
             id="nav-cart-icon"
           >
             <ShoppingBag className="w-6 h-6" />
