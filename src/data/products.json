@@ -1,0 +1,66 @@
+[
+  {
+    "id": "1",
+    "name": "Ethereal Whisper",
+    "price": 120,
+    "category": "Wedding",
+    "image": "/images/ethereal-whisper.png",
+    "description": "A weightless blend of white peonies and delicate baby's breath."
+  },
+  {
+    "id": "2",
+    "name": "Velvet Midnight",
+    "price": 145,
+    "category": "Anniversary",
+    "image": "/images/velvet-midnight.png",
+    "description": "Deep crimson roses designed to signify timeless devotion."
+  },
+  {
+    "id": "3",
+    "name": "Golden Sunrise",
+    "price": 95,
+    "category": "Birthday",
+    "image": "/images/golden-sunrise.png",
+    "description": "Radiant sunflowers and marigolds bringing an instant burst of joy."
+  },
+  {
+    "id": "4",
+    "name": "Emerald Cascade",
+    "price": 180,
+    "category": "Wedding",
+    "image": "/images/emerald-cascade.png",
+    "description": "Lush greenery interwoven with rare orchids for a cascading effect."
+  },
+  {
+    "id": "5",
+    "name": "Blush Romance",
+    "price": 130,
+    "category": "Anniversary",
+    "image": "/images/blush-romance.png",
+    "description": "Soft pink tulips and roses wrapped in silk ribbons."
+  },
+  {
+    "id": "6",
+    "name": "Vibrant Celebration",
+    "price": 110,
+    "category": "Birthday",
+    "image": "/images/vibrant-celebration.png",
+    "description": "A lively mix of colorful gerberas and lilies."
+  },
+  {
+    "id": "7",
+    "name": "Pure Elegance",
+    "price": 200,
+    "category": "Wedding",
+    "image": "/images/pure-elegance.png",
+    "description": "An all-white masterpiece featuring premium hydrangeas."
+  },
+  {
+    "id": "8",
+    "name": "Twilight Spark",
+    "price": 160,
+    "category": "Anniversary",
+    "image": "/images/twilight-spark.png",
+    "description": "Dark purple orchids and silver-dusted foliage."
+  }
+]
